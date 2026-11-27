@@ -1,277 +1,553 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#04070d">
-<title>Arctic Tiers – Minecraft PvP Tierlist</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E❄%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arctic Tiers</title>
+
 <style>
-:root{--bg:#04070d;--p:#0a1628;--p2:#102341;--ln:#1b3556;--ice:#bfeaff;--cy:#38d6ee;--tl:#14b8a6;--tx:#eaf6ff;--mu:#7f9bb8;--px:'Silkscreen','Courier New',monospace}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--tx);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 12% -10%,#0b3a5a66,transparent),radial-gradient(800px 500px at 100% 8%,#0a4b4a55,transparent),linear-gradient(#04070d,#071326);background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:32px 32px}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-header,main,footer{position:relative;z-index:2}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.mu{color:var(--mu)}
-h1,h2,h3,.logo b{font-family:var(--px);font-weight:700;letter-spacing:.5px}
-header{position:sticky;top:0;z-index:10;background:#050c18d9;backdrop-filter:blur(10px);border-bottom:2px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(calc((100% - 1100px)/2),16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-size:20px;white-space:nowrap}
-.logo svg{width:38px;height:38px;filter:drop-shadow(0 0 8px #38d6ee66)}
-.logo b span{background:linear-gradient(90deg,var(--ice),var(--tl));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:-200% 0}}
-.seg{display:flex;border:2px solid var(--ln);background:var(--p)}
-.plt{background:none;border:0;padding:8px 16px;color:var(--mu);font-family:var(--px);font-size:13px}
-.plt.on{background:linear-gradient(135deg,#0e4f66,#0b6b66);color:#fff;box-shadow:inset 0 -3px 0 #0006}
-.btn{background:linear-gradient(135deg,#0e6d85,#0b8579);border:2px solid #1d9cb0;color:#fff;padding:9px 16px;font-weight:600;box-shadow:3px 3px 0 #0008;transition:transform .12s,box-shadow .12s}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #0008}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #0008}
-.btn.ghost{background:var(--p);border-color:var(--ln);color:var(--ice)}
-.btn.danger{background:#5b1626;border-color:#a3304b}
-main{max-width:1100px;margin:34px auto;padding:0 16px}
-h1{font-size:clamp(24px,5vw,38px);margin:0 0 6px;color:var(--ice);text-shadow:3px 3px 0 #0a3a52}
-.sub{color:var(--mu);margin:0 0 22px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
-.tab{flex:none;background:var(--p);border:2px solid var(--ln);color:var(--mu);padding:8px 13px;white-space:nowrap;transition:.15s}
-.tab:hover{color:var(--cy);border-color:#2a6a8a}
-.tab.on{background:#0f3a52;border-color:var(--cy);color:var(--cy)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
-input,select{background:var(--p);border:2px solid var(--ln);padding:10px 12px;border-radius:0;outline:none;min-width:0}
-input:focus,select:focus{border-color:var(--cy)}
-#q{flex:1 1 220px}
-.card{background:var(--p);border:2px solid var(--ln);box-shadow:inset 0 0 0 2px #ffffff08,5px 5px 0 #0007}
-.pad{padding:16px;margin-bottom:14px}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;padding:12px;color:var(--mu);font-size:12px;font-weight:600;background:#0c1d34}
-td{padding:11px 12px;border-top:1px solid var(--ln)}
-tr[data-a=prof]{cursor:pointer;animation:in .35s both;animation-delay:calc(var(--i)*25ms)}
-tr[data-a=prof]:hover{background:var(--p2)}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.rk{font-family:var(--px);color:var(--mu);width:52px}
-.rk.r1{color:#facc15}.rk.r2{color:#d6e2ee}.rk.r3{color:#e08a4a}
-.pl{display:flex;align-items:center;gap:11px;font-weight:700}
-.hd{width:34px;height:34px;image-rendering:pixelated;border:2px solid var(--ln);background:#0c1d34;flex:none}
-.hd.big{width:84px;height:84px}
-.pf{font-size:11px;padding:2px 7px;border:1px solid;font-weight:700}
-.pf.Java{color:#fbbf6a;border-color:#7a5320;background:#2a1d0c}
-.pf.Bedrock{color:#7be3a6;border-color:#1f6a45;background:#0b2a1b}
-.tb{display:inline-block;min-width:44px;text-align:center;padding:3px 8px;font-family:var(--px);font-size:12px;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border:2px solid color-mix(in srgb,var(--c) 55%,transparent)}
-.tb.none{--c:#5d7590;font-family:inherit}
-.pts{font-weight:700;color:var(--ice)}
-.empty{padding:34px;text-align:center;color:var(--mu)}
-.draft{background:#3a2c0a;border:2px solid #a3801f;color:#fde7a0;padding:9px 14px;margin-bottom:14px;display:none;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.draft.on{display:flex}
-footer{border-top:2px solid var(--ln);text-align:center;color:var(--mu);padding:24px 16px;margin-top:50px;font-size:13px}
-.modal{display:none;position:fixed;inset:0;background:#000c;backdrop-filter:blur(4px);z-index:20;padding:16px;overflow:auto}
-.modal.open{display:flex}
-.box{position:relative;width:100%;max-width:680px;margin:auto;padding:22px;animation:pop .2s}
-@keyframes pop{from{opacity:0;transform:scale(.96)}}
-.x{position:absolute;right:10px;top:6px;background:none;border:0;font-size:28px;color:var(--mu)}
-.ptop{display:flex;gap:16px;align-items:center;margin-bottom:6px}
-.ptop h2{margin:0 0 6px}
-.pg,.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.pi{background:var(--p2);border:2px solid var(--ln);padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.pi small{color:var(--mu)}
-.ach{display:flex;flex-wrap:wrap;gap:8px}
-.ach span{background:#0f3a52;border:2px solid #1d6c8a;padding:4px 10px}
-.hist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
-.hist li{background:var(--p2);padding:8px 10px;border-left:3px solid var(--cy)}
-.pos{color:#4ade80}.neg{color:#f87171}
-.modal h3{margin:20px 0 10px;font-size:15px;color:var(--ice)}
-.atabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 34px 16px 0}
-form{display:flex;flex-direction:column;gap:10px}
-form.row,.row{flex-direction:row;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-label{display:flex;flex-direction:column;gap:4px;color:var(--mu);font-size:13px}
-.row>input{flex:1 1 130px}
-.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.mrow input[name=ic]{width:64px}
-.mrow input[name=nm]{flex:1 1 140px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#0b6b66;border:2px solid #14b8a6;padding:10px 18px;z-index:40;transition:.25s;max-width:90vw}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-#toast.err{background:#5b1626;border-color:#a3304b}
-@media(max-width:620px){
- header{justify-content:center}
- .logo{font-size:17px}
- th,td{padding:9px 7px;font-size:13px}
- .hd{width:28px;height:28px}
- .rk{width:34px}
- .hide-s{display:none}
- .box{padding:16px}
+:root {
+  --bg: #0b1220;
+  --panel: #111d30;
+  --panel2: #17263b;
+  --blue: #38bdf8;
+  --white: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #263750;
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  min-height: 68px;
+  background: #101b2d;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px max(calc((100% - 1100px) / 2), 20px);
+  gap: 20px;
+}
+
+.logo { font-size: 21px; font-weight: 900; letter-spacing: 1px; white-space: nowrap; }
+.logo span { color: var(--blue); }
+nav { display: flex; gap: 10px; }
+.platform-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--muted);
+  padding: 9px 13px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.platform-tab:hover, .platform-tab.active {
+  color: var(--blue);
+  background: #15314a;
+  border-color: var(--blue);
+}
+
+main {
+  max-width: 1100px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+h1 { font-size: 32px; margin-bottom: 8px; }
+.subtitle { color: var(--muted); margin-bottom: 30px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.tab {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 10px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.tab.active, .tab:hover {
+  background: #15314a;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+input {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 14px;
+  border-radius: 7px;
+  outline: none;
+  width: 260px;
+}
+input:focus { border-color: var(--blue); }
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+th {
+  text-align: left;
+  padding: 15px;
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  background: #142237;
+}
+td { padding: 13px 15px; border-top: 1px solid var(--border); }
+.player { display: flex; align-items: center; gap: 12px; font-weight: bold; }
+.head { width: 34px; height: 34px; image-rendering: pixelated; }
+tr.player-row { cursor: pointer; }
+tr.player-row:hover { background: var(--panel2); }
+.rank { color: var(--muted); width: 55px; }
+.tier {
+  color: #7dd3fc;
+  background: #15334b;
+  border: 1px solid #245477;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.points { color: var(--muted); }
+.empty-state {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  padding: 28px;
+  text-align: center;
+}
+footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  padding: 25px;
+  margin-top: 60px;
+  font-size: 13px;
+}
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2;
+}
+.modal.open { display: flex; }
+.profile {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 25px;
+  width: 100%;
+  max-width: 520px;
+}
+.profile-top { display: flex; align-items: center; gap: 18px; }
+.profile-top img { width: 75px; height: 75px; image-rendering: pixelated; }
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 22px;
+}
+.profile-item { background: var(--panel2); padding: 12px; border-radius: 7px; }
+.profile-item small { display: block; color: var(--muted); margin-bottom: 8px; }
+.close {
+  float: right;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  header { padding: 10px 15px; flex-wrap: wrap; }
+  nav { gap: 5px; }
+  .platform-tab { padding: 8px 10px; font-size: 12px; }
+  main { margin-top: 28px; }
+  h1 { font-size: 25px; }
+  th, td { padding: 11px 8px; font-size: 12px; }
+  .profile-grid { grid-template-columns: repeat(2, 1fr); }
+  input { width: 100%; }
+}
 </style>
 </head>
+
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <header>
-  <div class="logo">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfeaff"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs><path d="M24 2l19 11v22L24 46 5 35V13z" fill="#0a1628" stroke="url(#ag)" stroke-width="2.5"/><g stroke="url(#ag)" stroke-width="3" stroke-linecap="square" fill="none"><path d="M24 10v28M12 17l24 14M36 17L12 31"/><path d="M21 13l3 3 3-3M21 35l3-3 3 3"/></g></svg>
-    <b>ARCTIC <span>TIERS</span></b>
-  </div>
-  <div class="seg" role="group" aria-label="Plattform">
-    <button class="plt on" data-a="plat" data-p="Java" type="button">Java</button>
-    <button class="plt" data-a="plat" data-p="Bedrock" type="button">Bedrock</button>
-  </div>
-  <button class="btn ghost" data-a="admin" type="button">🔒 Admin</button>
+  <div class="logo">❄ ARCTIC <span>TIERS</span></div>
+  <nav aria-label="Choose tier list">
+    <button class="platform-tab active" id="javaTab" type="button" onclick="selectPlatform('Java')" aria-pressed="true">Java Tier List</button>
+    <button class="platform-tab" id="bedrockTab" type="button" onclick="selectPlatform('Bedrock')" aria-pressed="false">Bedrock Tier List</button>
+  </nav>
 </header>
 
-<main>
-  <h1 id="ttl">Java PvP Rankings</h1>
-  <p class="sub">Die Minecraft-PvP-Tierlist: Tiers, Punkte und Verlauf pro Spielmodus.</p>
-  <div class="draft" id="draft"><span>Entwurf: Deine Änderungen sind nur in diesem Browser gespeichert und noch nicht veröffentlicht.</span><button class="btn" data-a="admin" type="button">Veröffentlichen</button></div>
-  <div class="tabs" id="tabs" role="tablist" aria-label="Spielmodi"></div>
-  <div class="bar">
-    <input id="q" type="search" placeholder="Spieler suchen…" aria-label="Spieler suchen" maxlength="16">
-    <select id="tier" aria-label="Nach Tier filtern"></select>
-    <select id="sort" aria-label="Sortierung">
-      <option value="rank">Platzierung</option>
-      <option value="pd">Punkte absteigend</option>
-      <option value="pa">Punkte aufsteigend</option>
-      <option value="n">Name A–Z</option>
-    </select>
-    <span class="mu" id="cnt"></span>
+<main id="rankings">
+  <h1 id="pageTitle">Java Player Rankings</h1>
+  <div class="subtitle" id="pageSubtitle">The Minecraft Java PvP Tierlist</div>
+
+  <div class="tabs" id="tabs" aria-label="Game modes"></div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search player..." aria-label="Search players">
+    <span style="color:#94a3b8;font-size:13px" id="count"></span>
   </div>
-  <div class="card" id="list"><div class="empty">Daten werden geladen…</div></div>
+
+  <div id="rankingContent">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Tier</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody id="ranking"></tbody>
+    </table>
+  </div>
 </main>
 
-<footer>❄ Arctic Tiers · Minecraft PvP Rankings · Nicht mit Mojang oder Microsoft verbunden</footer>
+<div class="modal" id="modal">
+  <div class="profile">
+    <button class="close" onclick="closeProfile()" aria-label="Close profile">×</button>
+    <div id="profileContent"></div>
+  </div>
+</div>
 
-<div class="modal" id="pm"><div class="box card"><button class="x" data-a="close" aria-label="Schließen">×</button><div id="pmc"></div></div></div>
-<div class="modal" id="am"><div class="box card"><button class="x" data-a="close" aria-label="Schließen">×</button><div id="amc"></div></div></div>
-<div id="toast" role="status"></div>
+<footer>❄ ARCTIC TIERS · Minecraft PvP Rankings</footer>
 
 <script>
-const TIERS=['HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5'];
-const COL={HT1:'#facc15',LT1:'#d4a017',HT2:'#fb923c',LT2:'#ea6a1a',HT3:'#c084fc',LT3:'#9b5de5',HT4:'#38bdf8',LT4:'#1d9bd8',HT5:'#34d399',LT5:'#14a37f'};
-const DEFAULT={v:1,modes:[
- {id:'crystal',name:'Crystal',icon:'💎'},{id:'sword',name:'Sword',icon:'⚔️'},{id:'axe',name:'Axe',icon:'🪓'},
- {id:'uhc',name:'UHC',icon:'❤️'},{id:'smp',name:'SMP',icon:'🌍'},{id:'pot',name:'Pot',icon:'🧪'},
- {id:'nethpot',name:'NethPot',icon:'🔥'},{id:'mace',name:'Mace',icon:'🔨'},
- {id:'shieldless',name:'Shieldless',icon:'🛡️'},{id:'bow',name:'Bow',icon:'🏹'}],
- players:[
- {id:'p1',name:'Fjalraven',platform:'Java',points:25,tiers:{sword:'HT4',axe:'HT5',crystal:'HT5',uhc:'LT4',pot:'LT4',smp:'HT5',mace:'LT4',nethpot:'HT5',spear:'HT4'},history:[],ach:[]},
- {id:'p2',name:'Jamir331',platform:'Java',points:9,tiers:{sword:'LT5',axe:'LT5',crystal:'LT5',uhc:'LT5',pot:'LT5',smp:'LT5',mace:'LT5',nethpot:'LT5',spear:'LT5'},history:[],ach:[]},
- {id:'p3',name:'HollySleet2194',platform:'Bedrock',points:1,tiers:{mace:'HT5'},history:[],ach:[]}]};
+const modes = [
+  "Overall", "Sword", "Axe", "Crystal", "UHC",
+  "Pot", "SMP", "Mace", "Netherite", "Spear"
+];
 
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tv=t=>TIERS.indexOf(t);
-const uid=()=>'p'+Math.random().toString(36).slice(2,9);
-const LS=localStorage,SS=sessionStorage;
-const badge=t=>t?`<span class="tb" style="--c:${COL[t]}">${t}</span>`:'<span class="tb none">—</span>';
-const pfb=p=>`<span class="pf ${p}">${p}</span>`;
-const headUrl=(n,s)=>`https://mc-heads.net/avatar/${encodeURIComponent(n)}/${s}`;
-const imgErr="this.onerror=null;this.src='https://mc-heads.net/avatar/MHF_Steve/64'";
+const tierLists = {
+  Java: {
+    players: [
+      {
+        name: "Fjalraven",
+        points: 25,
+        tiers: {
+          Sword: "HT4",
+          Axe: "HT5",
+          Crystal: "HT5",
+          UHC: "LT4",
+          Pot: "LT4",
+          SMP: "HT5",
+          Mace: "LT4",
+          Netherite: "HT5",
+          Spear: "HT4"
+        }
+      },
+      {
+        name: "Jamir331",
+        points: 9,
+        tiers: {
+          Sword: "LT5",
+          Axe: "LT5",
+          Crystal: "LT5",
+          UHC: "LT5",
+          Pot: "LT5",
+          SMP: "LT5",
+          Mace: "LT5",
+          Netherite: "LT5",
+          Spear: "LT5"
+        }
+      }
+    ]
+  },
+  Bedrock: {
+    players: [
+      {
+        name: "HollySleet2194",
+        points: 1,
+        tiers: {
+          Mace: "HT5"
+        }
+      }
+    ]
+  }
+};
 
-let pub=null,S={plat:'Java',mode:'all',q:'',tier:'',sort:'rank'},tab='players',selId=null;
+let currentPlatform = "Java";
+let currentMode = "Overall";
 
-/* ---------- Daten ---------- */
-function clean(d){
-  const ids=new Set();
-  const modes=(d.modes||[]).filter(m=>m&&/^[a-z0-9_-]{1,24}$/.test(m.id)&&!ids.has(m.id)&&ids.add(m.id))
-    .map(m=>({id:m.id,name:String(m.name||m.id).slice(0,20),icon:String(m.icon||'⚔️').slice(0,4)}));
-  const players=(d.players||[]).filter(p=>p&&p.name).map(p=>({
-    id:String(p.id||uid()).replace(/[^\w-]/g,'').slice(0,30)||uid(),
-    name:String(p.name).slice(0,16),
-    platform:p.platform==='Bedrock'?'Bedrock':'Java',
-    points:Math.max(0,+p.points||0),
-    tiers:Object.fromEntries(Object.entries(p.tiers||{}).filter(([k,v])=>TIERS.includes(v))),
-    history:(p.history||[]).slice(-100).map(h=>({t:+h.t||0,mode:String(h.mode||''),from:TIERS.includes(h.from)?h.from:'',to:TIERS.includes(h.to)?h.to:'',pts:+h.pts||0,total:+h.total||0})),
-    ach:(p.ach||[]).map(a=>String(a).slice(0,40)).slice(0,20)}));
-  return{v:1,modes,players};
+function getCurrentPlayers() {
+  return tierLists[currentPlatform].players;
 }
-async function load(){
-  try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j.modes)||!Array.isArray(j.players))throw 0;pub=clean(j)}
-  catch{pub=clean(DEFAULT)}
-}
-const draft=()=>{try{return JSON.parse(LS.getItem('at_draft'))}catch{return null}};
-const isA=()=>+SS.getItem('at_sess')>Date.now();
-const data=()=>(isA()&&draft())||pub;
-function edit(fn){
-  if(!isA())throw Error('Sitzung abgelaufen. Bitte neu anmelden.');
-  const d=structuredClone(data());fn(d);
-  LS.setItem('at_draft',JSON.stringify(clean(d)));render();adm();
-}
-let tt;function toast(m,err){const t=$('#toast');t.textContent=m;t.className='show'+(err?' err':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',3500)}
 
-/* ---------- Ranking ---------- */
-function ranked(d,plat,mode){
-  const l=d.players.filter(p=>p.platform===plat);
-  const by=(a,b)=>b.points-a.points||a.name.localeCompare(b.name);
-  if(mode==='all')return l.sort(by);
-  return l.filter(p=>p.tiers[mode]).sort((a,b)=>tv(a.tiers[mode])-tv(b.tiers[mode])||by(a,b));
+function getTier(player, mode) {
+  if (mode === "Overall") return "—";
+  return player.tiers[mode] || "—";
 }
-const bestTiers=(p,d)=>d.modes.map(m=>p.tiers[m.id]).filter(Boolean).sort((a,b)=>tv(a)-tv(b));
-function render(){
-  const d=data();
-  if(S.mode!=='all'&&!d.modes.some(m=>m.id===S.mode))S.mode='all';
-  document.querySelectorAll('.plt').forEach(b=>b.classList.toggle('on',b.dataset.p===S.plat));
-  $('#ttl').textContent=S.plat+' PvP Rankings';
-  $('#draft').classList.toggle('on',isA()&&!!draft());
-  $('#tabs').innerHTML=[{id:'all',name:'Overall',icon:'❄️'},...d.modes].map(m=>`<button class="tab${m.id===S.mode?' on':''}" data-a="mode" data-m="${esc(m.id)}" role="tab">${esc(m.icon)} ${esc(m.name)}</button>`).join('');
-  const base=ranked(d,S.plat,S.mode),rk=new Map(base.map((p,i)=>[p.id,i+1]));
-  let l=base.filter(p=>p.name.toLowerCase().includes(S.q)&&(!S.tier||(S.mode==='all'?Object.values(p.tiers).includes(S.tier):p.tiers[S.mode]===S.tier)));
-  const so={pd:(a,b)=>b.points-a.points,pa:(a,b)=>a.points-b.points,n:(a,b)=>a.name.localeCompare(b.name)}[S.sort];
-  if(so)l.sort(so);
-  $('#cnt').textContent=l.length+(l.length===1?' Spieler':' Spieler');
-  if(!l.length){
-    $('#list').innerHTML=`<div class="empty">${base.length?'Keine Spieler gefunden. Passe Suche oder Filter an.':`Noch keine ${S.plat}-Spieler${S.mode==='all'?'':' in diesem Modus'} eingetragen.`}</div>`;
+
+// Tier order from best to worst: HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5.
+function tierSortValue(tier) {
+  const order = {
+    HT1: 0,
+    LT1: 1,
+    HT2: 2,
+    LT2: 3,
+    HT3: 4,
+    LT3: 5,
+    HT4: 6,
+    LT4: 7,
+    HT5: 8,
+    LT5: 9
+  };
+
+  return order[tier] ?? 999;
+}
+
+function renderPlatformTabs() {
+  document.getElementById("javaTab").classList.toggle("active", currentPlatform === "Java");
+  document.getElementById("bedrockTab").classList.toggle("active", currentPlatform === "Bedrock");
+  document.getElementById("javaTab").setAttribute("aria-pressed", String(currentPlatform === "Java"));
+  document.getElementById("bedrockTab").setAttribute("aria-pressed", String(currentPlatform === "Bedrock"));
+  document.getElementById("pageTitle").textContent = `${currentPlatform} Player Rankings`;
+  document.getElementById("pageSubtitle").textContent = `The Minecraft ${currentPlatform} PvP Tierlist`;
+}
+
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = modes.map(mode => `
+    <button
+      class="tab ${mode === currentMode ? "active" : ""}"
+      onclick="selectMode('${mode}')">
+      ${mode}
+    </button>
+  `).join("");
+}
+
+function selectPlatform(platform) {
+  if (!tierLists[platform]) return;
+  currentPlatform = platform;
+  currentMode = "Overall";
+  document.getElementById("search").value = "";
+  renderPlatformTabs();
+  renderTabs();
+  renderPlayers();
+}
+
+function selectMode(mode) {
+  currentMode = mode;
+  renderTabs();
+  renderPlayers();
+}
+
+function renderPlayers() {
+  const query = document.getElementById("search").value.trim().toLowerCase();
+  const list = getCurrentPlayers().filter(player =>
+    player.name.toLowerCase().includes(query)
+  );
+
+  if (currentMode !== "Overall") {
+    list.sort((a, b) =>
+      tierSortValue(a.tiers[currentMode]) - tierSortValue(b.tiers[currentMode]) ||
+      b.points - a.points
+    );
+  } else {
+    list.sort((a, b) => b.points - a.points);
+  }
+
+  document.getElementById("count").textContent = `${list.length} players`;
+  const rankingContent = document.getElementById("rankingContent");
+
+  if (list.length === 0) {
+    rankingContent.innerHTML = `<div class="empty-state">No ${currentPlatform} players have been added to the tier list yet.</div>`;
     return;
   }
-  $('#list').innerHTML=`<table><thead><tr><th>#</th><th>Spieler</th><th>Tier</th><th>Punkte</th></tr></thead><tbody>${l.map((p,i)=>{
-    const r=rk.get(p.id),b=bestTiers(p,d);
-    const tcell=S.mode==='all'?(b.length?badge(b[0])+` <small class="mu hide-s">${b.length}/${d.modes.length} Modi</small>`:badge('')):badge(p.tiers[S.mode]);
-    return `<tr data-a="prof" data-id="${p.id}" style="--i:${Math.min(i,20)}"><td class="rk r${r}">${r}</td><td><div class="pl"><img class="hd" loading="lazy" src="${headUrl(p.name,64)}" alt="" onerror="${imgErr}"><span>${esc(p.name)}</span> <span class="hide-s">${pfb(p.platform)}</span></div></td><td>${tcell}</td><td class="pts">${p.points}</td></tr>`}).join('')}</tbody></table>`;
+
+  rankingContent.innerHTML = `
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Player</th>
+          <th>Tier</th>
+          <th>Points</th>
+        </tr>
+      </thead>
+      <tbody id="ranking"></tbody>
+    </table>
+  `;
+
+  document.getElementById("ranking").innerHTML = list.map((player, index) => `
+    <tr class="player-row" onclick="openProfile('${encodeURIComponent(player.name)}')">
+      <td class="rank">${index + 1}</td>
+      <td>
+        <div class="player">
+          <img
+            class="head"
+            src="https://mc-heads.net/avatar/${encodeURIComponent(player.name)}/64"
+            alt="${player.name} skin head">
+          ${player.name}
+        </div>
+      </td>
+      <td><span class="tier">${getTier(player, currentMode)}</span></td>
+      <td class="points">${player.points}</td>
+    </tr>
+  `).join("");
 }
 
-/* ---------- Profil ---------- */
-function ach(p,d,rk){
-  const a=[],ts=bestTiers(p,d);
-  if(rk===1&&p.points>0)a.push('🏆 Platz 1 ('+p.platform+')');
-  if(d.modes.length&&ts.length===d.modes.length)a.push('🌐 Allrounder: in jedem Modus gewertet');
-  if(ts.length&&tv(ts[0])<=3)a.push('⭐ Elite: Tier 1 oder 2 erreicht');
-  return a.concat(p.ach);
-}
-function prof(id){
-  const d=data(),p=d.players.find(x=>x.id===id);if(!p)return;
-  const rk=ranked(d,p.platform,'all').findIndex(x=>x.id===id)+1,A=ach(p,d,rk);
-  $('#pmc').innerHTML=`<div class="ptop"><img class="hd big" src="${headUrl(p.name,128)}" alt="Skin von ${esc(p.name)}" onerror="${imgErr}"><div><h2>${esc(p.name)}</h2>${pfb(p.platform)}<p class="mu" style="margin:6px 0 0">${p.points} Punkte · Platz ${rk} (${p.platform})</p></div></div>
-  <h3>PvP-Tiers</h3><div class="pg">${d.modes.map(m=>`<div class="pi"><small>${esc(m.icon)} ${esc(m.name)}</small>${badge(p.tiers[m.id])}</div>`).join('')}</div>
-  <h3>Erfolge</h3>${A.length?`<div class="ach">${A.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:'<p class="mu">Noch keine Erfolge.</p>'}
-  <h3>Ranking-Verlauf</h3>${p.history.length?`<ul class="hist">${p.history.slice().reverse().map(h=>{const m=d.modes.find(x=>x.id===h.mode);return `<li><span class="mu">${new Date(h.t).toLocaleDateString('de-DE')}</span> ${esc(m?m.name:h.mode)}: ${badge(h.from)} → ${badge(h.to)} <b class="${h.pts<0?'neg':'pos'}">${h.pts>0?'+':''}${h.pts}</b> <span class="mu">(${h.total} Punkte)</span></li>`}).join('')}</ul>`:'<p class="mu">Noch keine Testresultate eingetragen.</p>'}`;
-  openM('pm');
-}
-function openM(id){$('#'+id).classList.add('open');document.body.style.overflow='hidden'}
-function closeM(){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''}
+function openProfile(encodedName) {
+  const name = decodeURIComponent(encodedName);
+  const player = getCurrentPlayers().find(item => item.name === name);
+  if (!player) return;
 
-/* ---------- Admin: Anmeldung ---------- */
-const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
-const ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function hash(pw,salt){
-  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
-  return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:250000},k,256));
-}
-async function setPw(pw){const s=crypto.getRandomValues(new Uint8Array(16));LS.setItem('at_auth',JSON.stringify({s:b64(s),h:await hash(pw,s)}))}
-async function check(pw){const a=JSON.parse(LS.getItem('at_auth')||'null');return !!a&&await hash(pw,ub64(a.s))===a.h}
-const lockLeft=()=>{const f=JSON.parse(LS.getItem('at_fail')||'{}');return f.until>Date.now()?Math.ceil((f.until-Date.now())/1000):0};
-function failed(){const f=JSON.parse(LS.getItem('at_fail')||'{}');f.n=(f.n||0)+1;if(f.n>=5){f.until=Date.now()+60000;f.n=0}LS.setItem('at_fail',JSON.stringify(f))}
-const startSess=()=>SS.setItem('at_sess',Date.now()+30*60000);
+  document.getElementById("profileContent").innerHTML = `
+    <div class="profile-top">
+      <img
+        src="https://mc-heads.net/avatar/${encodeURIComponent(player.name)}/128"
+        alt="${player.name} skin head">
+      <div>
+        <h2>${player.name}</h2>
+        <p style="color:#94a3b8">${player.points} Points · ${currentPlatform}</p>
+      </div>
+    </div>
 
-/* ---------- Admin: Oberfläche ---------- */
-const tsel=(n,v,e)=>`<select name="${n}"><option value="">${e}</option>${TIERS.map(t=>`<option${t===v?' selected':''}>${t}</option>`).join('')}</select>`;
-const guessRepo=()=>{const p=location.pathname.split('/')[1];return location.hostname.endsWith('github.io')&&p?location.hostname.split('.')[0]+'/'+p:'fjalraven/ArcticTiers'};
-function adm(){
-  const el=$('#amc');
-  if(!isA()){
-    el.innerHTML=LS.getItem('at_auth')
-     ?`<h2>Admin-Anmeldung</h2><form data-f="login"><input name="pw" type="password" placeholder="Passwort" autocomplete="current-password" required><button class="btn">Anmelden</button></form>`
-     :`<h2>Admin einrichten</h2><p class="mu">Lege ein Passwort mit mindestens 10 Zeichen fest. Es wird nur als PBKDF2-Hash in diesem Browser gespeichert.</p><form data-f="setup"><input name="pw" type="password" placeholder="Neues Passwort" autocomplete="new-password" required><input name="pw2" type="password" placeholder="Passwort wiederholen" autocomplete="new-password" required><button class="btn">Passwort speichern</button></form>`;
-    return;
+    <h3 style="margin-top:25px">${currentPlatform} Player Tiers</h3>
+
+    <div class="profile-grid">
+      ${modes.slice(1).map(mode => `
+        <div class="profile-item">
+          <small>${mode}</small>
+          <b style="color:#7dd3fc">${player.tiers[mode] || "—"}</b>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeProfile() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+document.getElementById("search").addEventListener("input", renderPlayers);
+
+document.getElementById("modal").addEventListener("click", event => {
+  if (event.target.id === "modal") {
+    closeProfile();
   }
-  const d=d
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeProfile();
+  }
+});
+
+renderPlatformTabs();
+renderTabs();
+renderPlayers();
+</script>
+
+<script>
+(() => {
+  const canvas = document.getElementById("snow");
+  const ctx = canvas.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (!ctx || reduceMotion.matches) return;
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+
+  function resizeCanvas() {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * pixelRatio;
+    canvas.height = height * pixelRatio;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const flakeCount = Math.min(160, Math.floor(width / 8));
+
+    flakes = Array.from({ length: flakeCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 2.2 + 0.6,
+      speed: Math.random() * 1.1 + 0.4,
+      drift: Math.random() * 0.8 - 0.4,
+      opacity: Math.random() * 0.55 + 0.2
+    }));
+  }
+
+  function animateSnow() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (const flake of flakes) {
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220, 240, 255, ${flake.opacity})`;
+      ctx.fill();
+
+      flake.y += flake.speed;
+      flake.x += flake.drift;
+
+      if (flake.y > height + flake.radius) {
+        flake.y = -flake.radius;
+        flake.x = Math.random() * width;
+      }
+
+      if (flake.x < -flake.radius) {
+        flake.x = width + flake.radius;
+      }
+
+      if (flake.x > width + flake.radius) {
+        flake.x = -flake.radius;
+      }
+    }
+
+    requestAnimationFrame(animateSnow);
+  }
+
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+  animateSnow();
+})();
+</script>
+</body>
+                                                                                </html>
